@@ -1,0 +1,2 @@
+# parts-inventory-management
+全国拠点の修理用部品の在庫情報を一元管理するWebアプリケーション
