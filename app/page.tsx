@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   seedData, updateStock, savePart, deletePart, createTransfer, changeTransfer, allowedTransitions,
@@ -175,7 +176,7 @@ export default function Home() {
     <aside className="sidebar">
       <button className="brand" onClick={() => go("dashboard")}><span className="brand-icon">▦</span><span>全国拠点<span className="brand-line">部品在庫管理ツール</span></span></button>
       <div className="nav-heading">業務メニュー</div>
-      <nav aria-label="業務メニュー">{nav.filter(n => !n.admin || isAdmin).map(n => <button key={n.id} className={"nav-item " + (page === n.id ? "active" : "")} onClick={() => go(n.id)} aria-current={page === n.id ? "page" : undefined}><span className="nav-icon" aria-hidden="true">{n.icon}</span>{n.label}</button>)}</nav>
+      <nav aria-label="業務メニュー">{nav.filter(n => !n.admin || isAdmin).map(n => <button key={n.id} className={"nav-item " + (page === n.id ? "active" : "")} onClick={() => go(n.id)} aria-current={page === n.id ? "page" : undefined}><span className="nav-icon" aria-hidden="true">{n.icon}</span>{n.label}</button>)}<Link href="/supabase-parts" className="nav-item" style={{textDecoration:"none"}}><span className="nav-icon" aria-hidden="true">▤</span>部品マスター（DB）</Link></nav>
       <div className="sidebar-bottom"><span className="avatar">{user.name.slice(0, 1)}</span><div><strong>{user.name}</strong><small>{dept(user.department_id)} · {isAdmin ? "管理者" : "担当者"}</small></div></div>
       <button className="logout" onClick={() => {setUserId(null); go("login");}}>ログアウト ↗</button>
     </aside>
